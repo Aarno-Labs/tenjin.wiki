@@ -1,14 +1,34 @@
 # Static Analysis for Rust
 
-## Pointer Analysis
+## Pointer Analysis for Rust
 
 - https://github.com/rustanlys/rupta
 
+# Static Analysis for LLVM
+
+- [PhASAR](https://github.com/secure-software-engineering/phasar)
 
 # The C Preprocessor
 
-- https://news.ycombinator.com/item?id=14445015
-- https://github.com/appleseedlab/merc
-- https://github.com/appleseedlab/cpp2c
-- https://github.com/appleseedlab/maki
-- https://dl.acm.org/doi/pdf/10.1145/3597503.3623323
+- [HN article on "Scandalous Weird Old Things About The C Preprocessor"](https://news.ycombinator.com/item?id=14445015)
+- [Semantic Analysis of Macro Usage for Portability (ICSE 2024)](https://dl.acm.org/doi/pdf/10.1145/3597503.3623323)
+  - https://github.com/appleseedlab/merc
+  - https://github.com/appleseedlab/cpp2c
+  - https://github.com/appleseedlab/maki
+- [Macroification: Refactoring by Reverse Macro Expansion (ESOP 2016)](https://users.soe.ucsc.edu/~cormac/papers/16esop.pdf)
+- [Challenges of refactoring C programs (IWPSE 2002)](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=85d0bcfe728b60674ed9eaa22f95f383262fa8fd)
+
+## Parsing C + cpp
+- [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
+- [Parsing C/C++ code without pre-processing (CC 2009)](https://link.springer.com/chapter/10.1007/978-3-642-00722-4_9)
+- [SuperC: Parsing all of C by taming the preprocessor (PLDI 2012)](https://dl.acm.org/doi/abs/10.1145/2345156.2254103)
+- [Embracing the C preprocessor during refactoring (JSEP 2013)](https://ri.conicet.gov.ar/bitstream/handle/11336/23403/CONICET_Digital_Nro.e56c0d47-77b2-4960-a71f-24ca730a62b5_A.pdf) and [Program Refactoring in the Presence of Preprocessor Directives (Garrido dissertation 2005)](https://www.ideals.illinois.edu/items/11103)
+- [A Foundation for Refactoring C with Macros (FSE 2014)](http://jeff.over.bz/papers/2014/fse2014.pdf) - mostly about the dangers of refactoring un-preprocessed code
+- [SugarC: Scalable Desugaring of Real-World Preprocessor Usage into Pure C (ICSE 2022)](https://dl.acm.org/doi/pdf/10.1145/3510003.3512763)
+- [Static data-flow analysis for software product lines in C: Revoking the preprocessor’s special role (ASE 2022)](https://link.springer.com/article/10.1007/s10515-022-00333-1) - transforms static preprocessor conditionals into runtime C conditionals (!)
+
+## Empirical Aspects of the C Preprocessor
+
+- [An Empirical Analysis of C Preprocessor Use (ToSE 2002)](https://badros.com/greg/papers/empirical-preprocessor-tosem.pdf)
+- [Analyzing the Discipline of Preprocessor Annotations in 30 Million Lines of C Code (AOSD 2011)](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/ckaestne/pdf/AOSD11.pdf)
+- [Discipline Matters: Refactoring of Preprocessor Directives in the #ifdef Hell (ToSE 2017)](https://ieeexplore.ieee.org/abstract/document/7888579)
