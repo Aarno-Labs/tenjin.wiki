@@ -32,3 +32,10 @@
 - [An Empirical Analysis of C Preprocessor Use (ToSE 2002)](https://badros.com/greg/papers/empirical-preprocessor-tosem.pdf)
 - [Analyzing the Discipline of Preprocessor Annotations in 30 Million Lines of C Code (AOSD 2011)](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/ckaestne/pdf/AOSD11.pdf)
 - [Discipline Matters: Refactoring of Preprocessor Directives in the #ifdef Hell (ToSE 2017)](https://ieeexplore.ieee.org/abstract/document/7888579)
+
+
+# Translation via LLM
+
+### 2025
+
+- [RustMap](https://arxiv.org/pdf/2503.17741) - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
