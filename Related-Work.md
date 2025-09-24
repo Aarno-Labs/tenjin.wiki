@@ -22,6 +22,7 @@
 - [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
 - [Parsing C/C++ code without pre-processing (CC 2009)](https://link.springer.com/chapter/10.1007/978-3-642-00722-4_9)
 - [SuperC: Parsing all of C by taming the preprocessor (PLDI 2012)](https://dl.acm.org/doi/abs/10.1145/2345156.2254103)
+  * Contributes "a configuration-preserving preprocessor [that] resolves includes and macros yet leaves static conditionals intact" and "a configuration-preserving parser [that] generates a well-formed AST with static choice nodes for conditionals"
 - [Embracing the C preprocessor during refactoring (JSEP 2013)](https://ri.conicet.gov.ar/bitstream/handle/11336/23403/CONICET_Digital_Nro.e56c0d47-77b2-4960-a71f-24ca730a62b5_A.pdf) and [Program Refactoring in the Presence of Preprocessor Directives (Garrido dissertation 2005)](https://www.ideals.illinois.edu/items/11103)
 - [A Foundation for Refactoring C with Macros (FSE 2014)](http://jeff.over.bz/papers/2014/fse2014.pdf) - mostly about the dangers of refactoring un-preprocessed code
 - [SugarC: Scalable Desugaring of Real-World Preprocessor Usage into Pure C (ICSE 2022)](https://dl.acm.org/doi/pdf/10.1145/3510003.3512763)
