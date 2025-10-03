@@ -17,6 +17,7 @@
   - https://github.com/appleseedlab/maki
 - [Macroification: Refactoring by Reverse Macro Expansion (ESOP 2016)](https://users.soe.ucsc.edu/~cormac/papers/16esop.pdf)
 - [Challenges of refactoring C programs (IWPSE 2002)](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=85d0bcfe728b60674ed9eaa22f95f383262fa8fd)
+- [Global Analysis and Transformations in Preprocessed Languages (ToSE 2003)](https://www.spinellis.gr/pubs/jrnl/2003-TSE-Refactor/html/Spi03r.pdf) - basis for [CScout](https://www.spinellis.gr/cscout/doc.html), builds token equivalence classes
 
 ## Parsing C + cpp
 - [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
