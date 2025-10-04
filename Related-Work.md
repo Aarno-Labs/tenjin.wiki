@@ -8,7 +8,9 @@
 
 - [PhASAR](https://github.com/secure-software-engineering/phasar)
 
-# The C Preprocessor
+# C
+
+## The C Preprocessor
 
 - [HN article on "Scandalous Weird Old Things About The C Preprocessor"](https://news.ycombinator.com/item?id=14445015)
 - [Semantic Analysis of Macro Usage for Portability (ICSE 2024)](https://dl.acm.org/doi/pdf/10.1145/3597503.3623323)
@@ -35,9 +37,31 @@
 - [Analyzing the Discipline of Preprocessor Annotations in 30 Million Lines of C Code (AOSD 2011)](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/ckaestne/pdf/AOSD11.pdf)
 - [Discipline Matters: Refactoring of Preprocessor Directives in the #ifdef Hell (ToSE 2017)](https://ieeexplore.ieee.org/abstract/document/7888579)
 
+## C Source-to-Source
+
+- [Source-to-Source Refactoring and Elimination of Global Variables in C Programs](https://kuscholarworks.ku.edu/server/api/core/bitstreams/e8070b9c-8815-4ad2-87ac-751b38c318b8/content) (JSEA 2013)
+- [Challenges and Opportunities in C/C++ Source-To-Source Compilation](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.2/OASIcs.PARMA-DITAM.2023.2.pdf) [(PARMA-DITAM 2023)](https://drops.dagstuhl.de/entities/volume/OASIcs-volume-107)
+- [A C Subset for Ergonomic Source-to-Source Analyses and Transformations](https://dl.acm.org/doi/10.1145/3642921.3642922) (RAPIDO 2024)
+- [A Correct Refactoring Operation to Rename Global Variables in C Programs](https://hal.science/hal-01248121/document)
+
 
 # Translation via LLM
 
 ### 2025
 
 - [RustMap](https://arxiv.org/pdf/2503.17741) - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
+
+# Fuzzing
+
+### 2025
+
+- [deepSURF](https://arxiv.org/pdf/2506.15648) - targets unsafe Rust code to find memory safety vulnerabilities. Combines static analysis with LLM augmentation (generation & modification) of fuzzing harnesses.
+
+### pre-2025
+
+- [RPG](https://wcventure.github.io/pdf/ICSE2024_RPG.pdf) - synthesizes fuzz targets for Rust libraries with support for generics, prioritizing unsafe code
+
+
+# Mitigating Unsafe Rust
+
+- [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks.
