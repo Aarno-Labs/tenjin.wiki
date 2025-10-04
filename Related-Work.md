@@ -4,6 +4,13 @@
 
 - https://github.com/rustanlys/rupta
 
+## Algorithmic Idiomatic Translation
+
+- [Forcrat: Automatic I/O API Translation from C to Rust via Origin and Capability Analysis](https://arxiv.org/pdf/2506.01427)
+- [Don’t Write, but Return: Replacing Output Parameters with Algebraic Data Types in C-to-Rust Translation](https://dl.acm.org/doi/pdf/10.1145/3656406) (PLDI 2024)
+- [Type-migrating C-to-Rust translation using a large language model](https://link.springer.com/article/10.1007/s10664-024-10573-2) (ESE 2025)
+- [To Tag, or Not to Tag: Translating C's Unions to Rust's Tagged Unions](https://dl.acm.org/doi/10.1145/3691620.3694985) (ASE 2024)
+
 # Static Analysis for LLVM
 
 - [PhASAR](https://github.com/secure-software-engineering/phasar)
@@ -20,6 +27,7 @@
 - [Macroification: Refactoring by Reverse Macro Expansion (ESOP 2016)](https://users.soe.ucsc.edu/~cormac/papers/16esop.pdf)
 - [Challenges of refactoring C programs (IWPSE 2002)](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=85d0bcfe728b60674ed9eaa22f95f383262fa8fd)
 - [Global Analysis and Transformations in Preprocessed Languages (ToSE 2003)](https://www.spinellis.gr/pubs/jrnl/2003-TSE-Refactor/html/Spi03r.pdf) - basis for [CScout](https://www.spinellis.gr/cscout/doc.html), builds token equivalence classes
+- [c-xrefactory](https://github.com/thoni56/c-xrefactory) - emacs refactoring tool, [blog post](https://www.responsive.se/thomas/2020/05/14/refactoring-macros-to-functions/)
 
 ## Parsing C + cpp
 - [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
@@ -30,6 +38,7 @@
 - [A Foundation for Refactoring C with Macros (FSE 2014)](http://jeff.over.bz/papers/2014/fse2014.pdf) - mostly about the dangers of refactoring un-preprocessed code
 - [SugarC: Scalable Desugaring of Real-World Preprocessor Usage into Pure C (ICSE 2022)](https://dl.acm.org/doi/pdf/10.1145/3510003.3512763)
 - [Static data-flow analysis for software product lines in C: Revoking the preprocessor’s special role (ASE 2022)](https://link.springer.com/article/10.1007/s10515-022-00333-1) - transforms static preprocessor conditionals into runtime C conditionals (!)
+- [How to parse macros themselves, getting an ast where possible?](https://stackoverflow.com/questions/10920809/clang-how-to-parse-macros-themselves-getting-an-ast-where-possible) (StackOverflow) - note Ira Baxter's examples in comments
 
 ## Empirical Aspects of the C Preprocessor
 
@@ -50,12 +59,18 @@
 ### 2025
 
 - [RustMap](https://arxiv.org/pdf/2503.17741) - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
+- {IRENE} [Integrating Rules and Semantics for LLM-Based C-to-Rust Translation](https://arxiv.org/pdf/2508.06926) ([anon repo](https://anonymous.4open.science/r/IRENE-2E0E/README.md)) - prompt includes related translation snippets and a (separately LLM-generated) summary. Many details left unclear. Note that [their static rules](https://anonymous.4open.science/r/IRENE-2E0E/Rules.jsonl) are not necessarily correct! (e.g. the scanf rule in Table 1 is not generally behavior preserving).
+
+### pre-2025
+
+- [Using GPT-4 to Assist in C to Rust Translation](https://www.galois.com/articles/using-gpt-4-to-assist-in-c-to-rust-translation) - uses LLMs to construct Rust macros to match C macro definitions. Can use compiler IR as ground truth of whether macro definitions are semantics preserving.
 
 # Fuzzing
 
 ### 2025
 
 - [deepSURF](https://arxiv.org/pdf/2506.15648) - targets unsafe Rust code to find memory safety vulnerabilities. Combines static analysis with LLM augmentation (generation & modification) of fuzzing harnesses.
+- [Agentic Concolic Execution](https://abhikrc.com/pdf/SP26.pdf) (SP 2026) - achieves ~2-3x higher coverage than KLEE using a suite of LLM tools, backed by runtime instrumentation and an SMT solver, running in a concolic executor.
 
 ### pre-2025
 
