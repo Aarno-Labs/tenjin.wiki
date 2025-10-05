@@ -15,6 +15,16 @@
 
 - [PhASAR](https://github.com/secure-software-engineering/phasar)
 
+# Other C-to-Rust Papers
+
+- [Towards a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3702229) (2024) - pg 7 has some simplification rules that might be useful. See also [Foundations for a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3652032.3657579) (LCTES 2024)
+
+## pre-2025
+
+- [Translating C to Safer Rust](https://hardekbc.github.io/files/oopsla21-extended.pdf) - (OOPSLA 2021) ([artifact](https://zenodo.org/records/5442253)) - enumerates causes of unsafety, uses `rustc` as an oracle when turning a subset of raw pointers into references
+- {Laertes} [Aliasing Limits on Translating C to Safe Rust](https://dl.acm.org/doi/pdf/10.1145/3586046) (OOPSLA 2023) ([artifact](https://zenodo.org/records/7714175))
+- {CROWN} [Ownership guided C to Rust translation](https://mengwangoxf.github.io/Papers/CAV23.pdf) (CAV 2023) ([artifact](https://zenodo.org/records/7966511)) - novel pointer ownership analysis. Henny pointed out that they claim Brotli has 537k LoC which is an order of magnitude too high.
+
 # C
 
 ## The C Preprocessor
@@ -58,12 +68,13 @@
 
 ### 2025
 
-- [RustMap](https://arxiv.org/pdf/2503.17741) - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
+- [RustMap](https://arxiv.org/pdf/2503.17741): Towards Project-Scale C-to-Rust Migration via Program Analysis and LLM - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
 - {IRENE} [Integrating Rules and Semantics for LLM-Based C-to-Rust Translation](https://arxiv.org/pdf/2508.06926) ([anon repo](https://anonymous.4open.science/r/IRENE-2E0E/README.md)) - prompt includes related translation snippets and a (separately LLM-generated) summary. Many details left unclear. Note that [their static rules](https://anonymous.4open.science/r/IRENE-2E0E/Rules.jsonl) are not necessarily correct! (e.g. the scanf rule in Table 1 is not generally behavior preserving).
 
 ### pre-2025
 
 - [Using GPT-4 to Assist in C to Rust Translation](https://www.galois.com/articles/using-gpt-4-to-assist-in-c-to-rust-translation) - uses LLMs to construct Rust macros to match C macro definitions. Can use compiler IR as ground truth of whether macro definitions are semantics preserving.
+
 
 # Fuzzing
 
@@ -79,4 +90,5 @@
 
 # Mitigating Unsafe Rust
 
-- [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks.
+- [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks. Has a good overview of related work.
+- [RustSan: Retrofitting AddressSanitizer for Efficient Sanitization of Rust](https://www.usenix.org/conference/usenixsecurity24/presentation/cho-kyuwon) (USENIX Security 2024) - faster than ASan, roughly 1.53x overhead vs 2.40x.
