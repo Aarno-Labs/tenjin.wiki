@@ -69,6 +69,7 @@
 ### 2025
 
 - [RustMap](https://arxiv.org/pdf/2503.17741): Towards Project-Scale C-to-Rust Migration via Program Analysis and LLM - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
+- [Syzygy: Dual Code-Test C to (safe) Rust Translation using LLMs and Dynamic Analysis](https://arxiv.org/pdf/2412.14234) (ICSE 2025) ([project page](https://syzygy-project.github.io/)) - Was able to [translate](https://github.com/syzygy-project/Syzygy_Zopfli) ~3k LoC `zopfli` (in 15 hours, at a cost of $2500). Does not handle cyclic data nor type punning. Backtracking may be required to redo type mapping decisions. Dynamic analysis collects info about aliasing, nullability, & array sizes, plus an input-output corpus for each executed function. Assumes (requires?) end to end tests for the C code.
 - {IRENE} [Integrating Rules and Semantics for LLM-Based C-to-Rust Translation](https://arxiv.org/pdf/2508.06926) ([anon repo](https://anonymous.4open.science/r/IRENE-2E0E/README.md)) - prompt includes related translation snippets and a (separately LLM-generated) summary. Many details left unclear. Note that [their static rules](https://anonymous.4open.science/r/IRENE-2E0E/Rules.jsonl) are not necessarily correct! (e.g. the scanf rule in Table 1 is not generally behavior preserving).
 
 ### pre-2025
