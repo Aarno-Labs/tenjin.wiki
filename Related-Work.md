@@ -38,6 +38,7 @@
 - [Challenges of refactoring C programs (IWPSE 2002)](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=85d0bcfe728b60674ed9eaa22f95f383262fa8fd)
 - [Global Analysis and Transformations in Preprocessed Languages (ToSE 2003)](https://www.spinellis.gr/pubs/jrnl/2003-TSE-Refactor/html/Spi03r.pdf) - basis for [CScout](https://www.spinellis.gr/cscout/doc.html), builds token equivalence classes
 - [c-xrefactory](https://github.com/thoni56/c-xrefactory) - emacs refactoring tool, [blog post](https://www.responsive.se/thomas/2020/05/14/refactoring-macros-to-functions/)
+- [unifdef](https://man.openbsd.org/unifdef)
 
 ## Parsing C + cpp
 - [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
@@ -71,6 +72,7 @@
 - [RustMap](https://arxiv.org/pdf/2503.17741): Towards Project-Scale C-to-Rust Migration via Program Analysis and LLM - translate function SCCs, then reassemble to match original program structure. Uses LLMs for preparatory refactoring. Inserts logging to validate equivalence of observable program states, and does binary search to locate divergence points. Was able to translate ~7k LoC `bzip2`. [github repo](https://github.com/Cxm211/RustMap)
 - [Syzygy: Dual Code-Test C to (safe) Rust Translation using LLMs and Dynamic Analysis](https://arxiv.org/pdf/2412.14234) (ICSE 2025) ([project page](https://syzygy-project.github.io/)) - Was able to [translate](https://github.com/syzygy-project/Syzygy_Zopfli) ~3k LoC `zopfli` (in 15 hours, at a cost of $2500). Does not handle cyclic data nor type punning. Backtracking may be required to redo type mapping decisions. Dynamic analysis collects info about aliasing, nullability, & array sizes, plus an input-output corpus for each executed function. Assumes (requires?) end to end tests for the C code.
 - {IRENE} [Integrating Rules and Semantics for LLM-Based C-to-Rust Translation](https://arxiv.org/pdf/2508.06926) ([anon repo](https://anonymous.4open.science/r/IRENE-2E0E/README.md)) - prompt includes related translation snippets and a (separately LLM-generated) summary. Many details left unclear. Note that [their static rules](https://anonymous.4open.science/r/IRENE-2E0E/Rules.jsonl) are not necessarily correct! (e.g. the scanf rule in Table 1 is not generally behavior preserving).
+- [EVOC2RUST: A Skeleton-guided Framework for Project-Level C-to-Rust Translation](https://arxiv.org/pdf/2508.04295) - starts with a "skeleton", a program where all functions have a body of `unimplemented!()`. This step is done algorithmically; all subsequent translation is done by LLM. Translation prompt includes patterns and example translation pairs. Defines a compatibility layer of types and traits (`Ptr`, `Array`, `.cast()`) to allow simpler translations to succeed.
 
 ### pre-2025
 
