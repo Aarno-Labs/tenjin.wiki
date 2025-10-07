@@ -18,12 +18,13 @@
 # Other C-to-Rust Papers
 
 - [Towards a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3702229) (2024) - pg 7 has some simplification rules that might be useful. See also [Foundations for a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3652032.3657579) (LCTES 2024)
+- [Towards Macro-Aware C-to-Rust Transpilation (WIP)](https://antonio.paolillo.be/publications/conferences/lctes25_macros_paper.pdf) (LCTES 2025, [video](https://www.youtube.com/watch?v=1eRzOio8WRI)) - only handles expr macros. Injects type parameters in macro invocations (possibly many! see [8:15](https://youtu.be/1eRzOio8WRI?t=495))
 
 ## pre-2025
 
 - [Translating C to Safer Rust](https://hardekbc.github.io/files/oopsla21-extended.pdf) - (OOPSLA 2021) ([artifact](https://zenodo.org/records/5442253)) - enumerates causes of unsafety, uses `rustc` as an oracle when turning a subset of raw pointers into references
 - {Laertes} [Aliasing Limits on Translating C to Safe Rust](https://dl.acm.org/doi/pdf/10.1145/3586046) (OOPSLA 2023) ([artifact](https://zenodo.org/records/7714175))
-- {CROWN} [Ownership guided C to Rust translation](https://mengwangoxf.github.io/Papers/CAV23.pdf) (CAV 2023) ([artifact](https://zenodo.org/records/7966511)) - novel pointer ownership analysis. Henny pointed out that they claim Brotli has 537k LoC which is an order of magnitude too high.
+- {CROWN} [Ownership guided C to Rust translation](https://mengwangoxf.github.io/Papers/CAV23.pdf) (CAV 2023) ([artifact](https://zenodo.org/records/7966511)) - novel pointer ownership analysis. Collects ownership constraints and solves via SMT. Henny pointed out that they claim Brotli has 537k LoC which is an order of magnitude too high.
 
 # C
 
@@ -76,6 +77,7 @@
 - [Optimizing Type Migration for LLM-Based C-to-Rust Translation: A Data Flow Graph Approach](https://dl.acm.org/doi/pdf/10.1145/3735544.3735582) (SOAP 2025) ([repo](https://github.com/KITKATXU/DFG-C2Rust)) - note their "DFG" is just a textual listing of use sites of variables. Observes that statements must sometimes be reordered to satisfy the borrow checker. To avoid multiple borrows of globals within a state struct, they pass enums corresponding to which field to manipulate, for globals which are accessed mutably. Their [hybrid translation of gzip](https://github.com/KITKATXU/gzip-rust) passes 64 out of 69 tests.
 - [AlphaTrans: A Neuro-Symbolic Compositional Approach for Repository-Level Code Translation and Validation](https://alirezai.cs.illinois.edu/assets/pdf/alphatrans.pdf) (FSE 2025) - focuses on Java-to-Python, not C-to-Rust. Generates a report for failed translation fragments to accelerate manual fixes. Manual fixup time was "20.1 hours on average" versus "weeks if not months" for an unassisted translation.
 - {Oxidizer} [Scalable, Validated Code Translation of Entire Projects using Large Language Models](https://assets.amazon.science/0e/ab/c10459dd4013a7c02f09b8c96f3f/scalable-validated-code-translation-of-entire-projects-using-large-language-models.pdf) (PLDI 2025) - Go-to-Rust. Gives LLM guidance on rules to use for particular tricky/subtle fragments, and statically verifies compliance. Collects execution snapshots and checks that LLM-mapped types can represent all observed values (e.g. `nil` value of a Go slice cannot be represented with Rust `Vec`). Observes that statements must sometimes be reordered to satisfy the borrow checker.
+- [C2SAFERRUST: Transforming C Projects into Safer Rust with NeuroSymbolic Techniques](https://arxiv.org/pdf/2501.14257) ([repo](https://github.com/vikramnitin9/c2saferrust)) - runs `c2rust` first, then tries to make slices of the output safer (while preserving semantics) via LLM. Unsafe lines reduced approx 25% on a subset of coreutils.
 
 ### pre-2025
 
@@ -98,3 +100,4 @@
 
 - [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks. Has a good overview of related work.
 - [RustSan: Retrofitting AddressSanitizer for Efficient Sanitization of Rust](https://www.usenix.org/conference/usenixsecurity24/presentation/cho-kyuwon) (USENIX Security 2024) - faster than ASan, roughly 1.53x overhead vs 2.40x.
+- [Building Bridges: Safe Interactions with Foreign Languages through Omniglot](https://www.usenix.org/conference/osdi25/presentation/schuermann) (OSDI 2025)
