@@ -19,6 +19,7 @@
 
 - [Towards a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3702229) (2024) - pg 7 has some simplification rules that might be useful. See also [Foundations for a Rust-Like Borrow Checker for C](https://dl.acm.org/doi/pdf/10.1145/3652032.3657579) (LCTES 2024)
 - [Towards Macro-Aware C-to-Rust Transpilation (WIP)](https://antonio.paolillo.be/publications/conferences/lctes25_macros_paper.pdf) (LCTES 2025, [video](https://www.youtube.com/watch?v=1eRzOio8WRI)) - only handles expr macros. Injects type parameters in macro invocations (possibly many! see [8:15](https://youtu.be/1eRzOio8WRI?t=495))
+- [Translating C To Rust: Lessons from a User Study](https://www.ndss-symposium.org/wp-content/uploads/2025-1407-paper.pdf) (NDSS 2025) - (1) human rewrites aren't 100% behavior preserving; (2) it's relatively rare in idiomatic translation to have directly matching functions; (3) desired level of functional equivalence is a *policy* decision
 
 ## pre-2025
 
