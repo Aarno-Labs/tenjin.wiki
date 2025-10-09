@@ -107,6 +107,10 @@
 - [Building Bridges: Safe Interactions with Foreign Languages through Omniglot](https://www.usenix.org/conference/osdi25/presentation/schuermann) (OSDI 2025)
 - [A Tale of Two Case Studies: A Unified Exploration of Rust Verification with SEABMC](https://repositum.tuwien.at/bitstream/20.500.12708/219563/1/Tafese-2025-A%20Tale%20of%20Two%20Case%20Studies%20A%20Unified%20Exploration%20of%20Rust%20Veri...-vor.pdf) - bit-precise bounded model checker for Rust. Can generate executable counterexamples.
 
+### pre-2025
+
+- [SafeNet: Towards mitigating replaceable unsafe Rust code via a recommendation-based approach](https://onlinelibrary.wiley.com/doi/abs/10.1002/stvr.1875)
+
 # Others
 
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
