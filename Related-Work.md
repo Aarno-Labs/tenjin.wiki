@@ -109,7 +109,7 @@
 
 ### pre-2025
 
-- [SafeNet: Towards mitigating replaceable unsafe Rust code via a recommendation-based approach](https://onlinelibrary.wiley.com/doi/abs/10.1002/stvr.1875)
+- [SafeNet: Towards mitigating replaceable unsafe Rust code via a recommendation-based approach](https://onlinelibrary.wiley.com/doi/abs/10.1002/stvr.1875) ([repo](https://github.com/artisan-archived-projects/SafeNet))
 
 # Others
 
