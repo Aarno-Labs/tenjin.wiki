@@ -64,7 +64,7 @@
 
 - [Source-to-Source Refactoring and Elimination of Global Variables in C Programs](https://kuscholarworks.ku.edu/server/api/core/bitstreams/e8070b9c-8815-4ad2-87ac-751b38c318b8/content) (JSEA 2013)
 - [Challenges and Opportunities in C/C++ Source-To-Source Compilation](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.2/OASIcs.PARMA-DITAM.2023.2.pdf) [(PARMA-DITAM 2023)](https://drops.dagstuhl.de/entities/volume/OASIcs-volume-107)
-- [A C Subset for Ergonomic Source-to-Source Analyses and Transformations](https://dl.acm.org/doi/10.1145/3642921.3642922) (RAPIDO 2024)
+- [A C Subset for Ergonomic Source-to-Source Analyses and Transformations](https://dl.acm.org/doi/10.1145/3642921.3642922) (RAPIDO 2024) - this is mostly focused in an analysis/optimization context, rather than refactoring for human consumption. Would be interesting to compare their subset to CIL's AST.
 - [A Correct Refactoring Operation to Rename Global Variables in C Programs](https://hal.science/hal-01248121/document)
 
 
