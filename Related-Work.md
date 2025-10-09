@@ -46,7 +46,7 @@
 - [Parsing C/C++ code without pre-processing (CC 2009)](https://link.springer.com/chapter/10.1007/978-3-642-00722-4_9)
 - [SuperC: Parsing all of C by taming the preprocessor (PLDI 2012)](https://dl.acm.org/doi/abs/10.1145/2345156.2254103)
   * Contributes "a configuration-preserving preprocessor [that] resolves includes and macros yet leaves static conditionals intact" and "a configuration-preserving parser [that] generates a well-formed AST with static choice nodes for conditionals"
-- [Embracing the C preprocessor during refactoring (JSEP 2013)](https://ri.conicet.gov.ar/bitstream/handle/11336/23403/CONICET_Digital_Nro.e56c0d47-77b2-4960-a71f-24ca730a62b5_A.pdf) and [Program Refactoring in the Presence of Preprocessor Directives (Garrido dissertation 2005)](https://www.ideals.illinois.edu/items/11103)
+- [Embracing the C preprocessor during refactoring (JSEP 2013)](https://ri.conicet.gov.ar/bitstream/handle/11336/23403/CONICET_Digital_Nro.e56c0d47-77b2-4960-a71f-24ca730a62b5_A.pdf) and [Program Refactoring in the Presence of Preprocessor Directives (Garrido dissertation 2005)](https://www.ideals.illinois.edu/items/11103) - describes CRefactory
 - [A Foundation for Refactoring C with Macros (FSE 2014)](http://jeff.over.bz/papers/2014/fse2014.pdf) - mostly about the dangers of refactoring un-preprocessed code
 - [SugarC: Scalable Desugaring of Real-World Preprocessor Usage into Pure C (ICSE 2022)](https://dl.acm.org/doi/pdf/10.1145/3510003.3512763)
 - [Static data-flow analysis for software product lines in C: Revoking the preprocessor’s special role (ASE 2022)](https://link.springer.com/article/10.1007/s10515-022-00333-1) - transforms static preprocessor conditionals into runtime C conditionals (!)
@@ -78,7 +78,10 @@
 - [AlphaTrans: A Neuro-Symbolic Compositional Approach for Repository-Level Code Translation and Validation](https://alirezai.cs.illinois.edu/assets/pdf/alphatrans.pdf) (FSE 2025) - focuses on Java-to-Python, not C-to-Rust. Generates a report for failed translation fragments to accelerate manual fixes. Manual fixup time was "20.1 hours on average" versus "weeks if not months" for an unassisted translation.
 - {Oxidizer} [Scalable, Validated Code Translation of Entire Projects using Large Language Models](https://assets.amazon.science/0e/ab/c10459dd4013a7c02f09b8c96f3f/scalable-validated-code-translation-of-entire-projects-using-large-language-models.pdf) (PLDI 2025) - Go-to-Rust. Gives LLM guidance on rules to use for particular tricky/subtle fragments, and statically verifies compliance. Collects execution snapshots and checks that LLM-mapped types can represent all observed values (e.g. `nil` value of a Go slice cannot be represented with Rust `Vec`). Observes that statements must sometimes be reordered to satisfy the borrow checker.
 - [C2SAFERRUST: Transforming C Projects into Safer Rust with NeuroSymbolic Techniques](https://arxiv.org/pdf/2501.14257) ([repo](https://github.com/vikramnitin9/c2saferrust)) - runs `c2rust` first, then tries to make slices of the output safer (while preserving semantics) via LLM. Unsafe lines reduced approx 25% on a subset of coreutils.
-- {SACTOR} [LLM-Driven Multi-step Translation from C to Rust using Static Analysis](https://arxiv.org/pdf/2503.12511) - uses `c2rust` for data types only, relies on LLM for globals and functions. Uses CROWN's static analysis for pointer mutability, fatness, and ownership. Largest codebases translated were 0.5 kLoC.
+- {SACTOR} [LLM-Driven Multi-step Translation from C to Rust using Static Analysis](https://arxiv.org/pdf/2503.12511) - uses `c2rust` for data types only, relies on LLM for globals and functions. [Uses CROWN](https://github.com/qsdrqs/sactor/blob/main/sactor/thirdparty/crown.py)'s static analysis for pointer mutability, fatness, and ownership. Largest codebases translated were 0.5 kLoC.
+- [SafeTrans: LLM-assisted Transpilation from C to Rust](https://arxiv.org/pdf/2505.10708)
+- [C2RustTV: An LLM-based Framework for C to Rust Translation and Validation](https://ieeexplore.ieee.org/document/11126570)
+- [Type-migrating C-to-Rust translation using a large language model](https://link.springer.com/article/10.1007/s10664-024-10573-2) (ESE 2025) ([repo](https://github.com/kaist-plrg/simcrat)) - has an interesting list of most commonly introduced "idiomatic" types.
 
 ### pre-2025
 
@@ -102,3 +105,8 @@
 - [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks. Has a good overview of related work.
 - [RustSan: Retrofitting AddressSanitizer for Efficient Sanitization of Rust](https://www.usenix.org/conference/usenixsecurity24/presentation/cho-kyuwon) (USENIX Security 2024) - faster than ASan, roughly 1.53x overhead vs 2.40x.
 - [Building Bridges: Safe Interactions with Foreign Languages through Omniglot](https://www.usenix.org/conference/osdi25/presentation/schuermann) (OSDI 2025)
+- [A Tale of Two Case Studies: A Unified Exploration of Rust Verification with SEABMC](https://repositum.tuwien.at/bitstream/20.500.12708/219563/1/Tafese-2025-A%20Tale%20of%20Two%20Case%20Studies%20A%20Unified%20Exploration%20of%20Rust%20Veri...-vor.pdf) - bit-precise bounded model checker for Rust. Can generate executable counterexamples.
+
+# Others
+
+- [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
