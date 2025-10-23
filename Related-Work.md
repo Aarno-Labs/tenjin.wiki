@@ -14,6 +14,8 @@
 # Static Analysis for LLVM
 
 - [PhASAR](https://github.com/secure-software-engineering/phasar)
+- [cclyzer++](https://www.galois.com/articles/cclyzer-scalable-and-precise-pointer-analysis-for-llvm) - pointer analysis, works by translating LLVM IR to Datalog relations, which are processed by rules written in Souffle and compiled to (parallel) C++
+- [KELP](https://www.usenix.org/system/files/sec23winter-prepub-350-cai.pdf) - KELP uses def-use chains to reduce the analysis burden for indirect calls. Has a nice pragmatic overview of pointer analysis .
 
 # Other C-to-Rust Papers
 
