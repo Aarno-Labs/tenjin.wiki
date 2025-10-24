@@ -118,3 +118,4 @@
 # Others
 
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
+- [​​A Pipeline Approach to Language Migrations](https://www.infoq.com/articles/pipeline-language-migrations/) - InfoQ article on large scale source to source translations. "Key Takeaway[ 3]: Migration pipelines can — and should — be tailored to the specific goals, needs, and preferences of the organization rather than following a one-size-fits-all process."
