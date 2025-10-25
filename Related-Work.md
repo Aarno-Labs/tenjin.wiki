@@ -13,9 +13,11 @@
 
 # Static Analysis for LLVM
 
-- [PhASAR](https://github.com/secure-software-engineering/phasar)
+- [PhASAR](https://github.com/secure-software-engineering/phasar) - C++ framework for building static analyses on LLVM IR. Provides call graphs, points-to analyses, etc. Has mostly migrated to opaque pointers & LLVM 15 (when LLVM 21 has been released, & Tenjin is using 18).
 - [cclyzer++](https://www.galois.com/articles/cclyzer-scalable-and-precise-pointer-analysis-for-llvm) - pointer analysis, works by translating LLVM IR to Datalog relations, which are processed by rules written in Souffle and compiled to (parallel) C++
 - [KELP](https://www.usenix.org/system/files/sec23winter-prepub-350-cai.pdf) - KELP uses def-use chains to reduce the analysis burden for indirect calls. Has a nice pragmatic overview of pointer analysis .
+- {CORAL} [A Cocktail Approach to Practical Call Graph Construction](https://dl.acm.org/doi/pdf/10.1145/3622833) - OOPSLA 2023 - combines several cheap methods to reduce the cost of resolving indirect pointers in C codebases. For example, when a call indirects through a global, the global is immutable after initialization (*aka* **stationary**), which implies that flow-sensitivity is unnecessary for those calls. Whereas context sensitivity is usually necessary for calls to function parameters. A key focus is on efficient handling of *stationary pointers of non-global objects*. Eagerly computing which objects/fields are stationary is untenable because it (in general) requires flow- and context-sensitive data flow analysis. Their key lazy-enabling insight is that "if an indirect call through a stationary function pointer is precisely resolved, the inferred callees should be a set of functions initially assigned to the pointer. Specifically, it means that the accessed objects at the indirect call should have the same initial values being referenced by them"
+- [Redefining Indirect Call Analysis with KallGraph](https://manu.sridharan.net/files/oakland25_indirect_call.pdf) - SP 2025 - [repo](https://github.com/seclab-ucr/KallGraph), uses LLVM 14 - identifies deficiencies in type-based call graph construction, proposes a hybrid pointer/type based analysis. Achieves 60-70x parallelization on 80 cores (!).
 
 # Other C-to-Rust Papers
 
@@ -117,7 +119,9 @@
 
 # Others
 
-- [Clog: A Declarative Language for C Static Code Checkers](https://dl.acm.org/doi/10.1145/3640537.3641579) - [clog repo](https://github.com/lu-cs-sde/clog) - focuses on syntactic pattern matching instead of exposing concrete AST structure. 
+- [Clog: A Declarative Language for C Static Code Checkers](https://dl.acm.org/doi/10.1145/3640537.3641579) - CC 2024 - [clog repo](https://github.com/lu-cs-sde/clog) - focuses on syntactic pattern matching instead of exposing concrete AST structure. [diss](https://lucris.lub.lu.se/ws/portalfiles/portal/217740677/thesis.pdf)
+- [A Precise Framework for Source-Level Control-Flow Analysis](https://creichen.net/papers/intraj.pdf) - [SCAM](https://ieeexplore.ieee.org/xpl/conhome/9610157/proceeding) 2021
+- [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf) - SCAM 2021
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
 - [​​A Pipeline Approach to Language Migrations](https://www.infoq.com/articles/pipeline-language-migrations/) - InfoQ article on large scale source to source translations. "Key Takeaway[ 3]: Migration pipelines can — and should — be tailored to the specific goals, needs, and preferences of the organization rather than following a one-size-fits-all process."
 
