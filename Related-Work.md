@@ -122,6 +122,7 @@
 - [Clog: A Declarative Language for C Static Code Checkers](https://dl.acm.org/doi/10.1145/3640537.3641579) - CC 2024 - [clog repo](https://github.com/lu-cs-sde/clog) - focuses on syntactic pattern matching instead of exposing concrete AST structure. [diss](https://lucris.lub.lu.se/ws/portalfiles/portal/217740677/thesis.pdf)
 - [A Precise Framework for Source-Level Control-Flow Analysis](https://creichen.net/papers/intraj.pdf) - [SCAM](https://ieeexplore.ieee.org/xpl/conhome/9610157/proceeding) 2021
 - [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf) - SCAM 2021
+- [Type systems for safe strategic rewriting](https://era.ed.ac.uk/handle/1842/41900)
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
 - [​​A Pipeline Approach to Language Migrations](https://www.infoq.com/articles/pipeline-language-migrations/) - InfoQ article on large scale source to source translations. "Key Takeaway[ 3]: Migration pipelines can — and should — be tailored to the specific goals, needs, and preferences of the organization rather than following a one-size-fits-all process."
 
