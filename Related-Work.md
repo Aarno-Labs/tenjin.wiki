@@ -38,7 +38,7 @@
 ## The C Preprocessor
 
 - [HN article on "Scandalous Weird Old Things About The C Preprocessor"](https://news.ycombinator.com/item?id=14445015)
-- [Semantic Analysis of Macro Usage for Portability (ICSE 2024)](https://dl.acm.org/doi/pdf/10.1145/3597503.3623323)
+- {Maki} [Semantic Analysis of Macro Usage for Portability (ICSE 2024)](https://dl.acm.org/doi/pdf/10.1145/3597503.3623323)
   - https://github.com/appleseedlab/merc
   - https://github.com/appleseedlab/cpp2c
   - https://github.com/appleseedlab/maki
@@ -47,6 +47,7 @@
 - [Global Analysis and Transformations in Preprocessed Languages (ToSE 2003)](https://www.spinellis.gr/pubs/jrnl/2003-TSE-Refactor/html/Spi03r.pdf) - basis for [CScout](https://www.spinellis.gr/cscout/doc.html), builds token equivalence classes
 - [c-xrefactory](https://github.com/thoni56/c-xrefactory) - emacs refactoring tool, [blog post](https://www.responsive.se/thomas/2020/05/14/refactoring-macros-to-functions/)
 - [unifdef](https://man.openbsd.org/unifdef)
+- [Morpheus](https://www.se.cs.uni-saarland.de/publications/docs/LiJaGa+15.pdf) ([repo](https://github.com/joliebig/Morpheus)) - variability-aware identifier renaming, implementation builds on TypeChef
 
 ## Parsing C + cpp
 - [ASTEC: A New Approach to Refactoring C (ESEC-FSE 20025)](https://www.researchgate.net/profile/Eric-Brewer/publication/221560119_ASTEC_a_new_approach_to_refactoring_C/links/02bfe50d125014d5e6000000/ASTEC-a-new-approach-to-refactoring-C.pdf)
@@ -58,11 +59,12 @@
 - [SugarC: Scalable Desugaring of Real-World Preprocessor Usage into Pure C (ICSE 2022)](https://dl.acm.org/doi/pdf/10.1145/3510003.3512763)
 - [Static data-flow analysis for software product lines in C: Revoking the preprocessor’s special role (ASE 2022)](https://link.springer.com/article/10.1007/s10515-022-00333-1) - transforms static preprocessor conditionals into runtime C conditionals (!)
 - [How to parse macros themselves, getting an ast where possible?](https://stackoverflow.com/questions/10920809/clang-how-to-parse-macros-themselves-getting-an-ast-where-possible) (StackOverflow) - note Ira Baxter's examples in comments
+- [TypeChef](https://ckaestne.github.io/TypeChef/) - "a research project with the goal of analyzing ifdef variability [...] in large-scale real-world systems, such as the Linux kernel [...]. Instead of analyzing each variant for each feature combination in isolation, TypeChef parses the entire source code containing all variability in a variability-aware fashion without preprocessing. The resulting abstract syntax tree contains the variability in form of choice nodes." - [oopsla12](https://www.cs.cmu.edu/~ckaestne/pdf/oopsla12.pdf), [fse13](https://www.cs.cmu.edu/~ckaestne/pdf/fse13.pdf), [giarrusso thesis](https://www.informatik.uni-marburg.de/~pgiarrusso/TypeChef/Thesis-TypeChef.pdf)
 
 ## Empirical Aspects of the C Preprocessor
 
 - [An Empirical Analysis of C Preprocessor Use (ToSE 2002)](https://badros.com/greg/papers/empirical-preprocessor-tosem.pdf)
-- [Analyzing the Discipline of Preprocessor Annotations in 30 Million Lines of C Code (AOSD 2011)](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/ckaestne/pdf/AOSD11.pdf)
+- [Analyzing the Discipline of Preprocessor Annotations in 30 Million Lines of C Code (AOSD 2011)](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/ckaestne/pdf/AOSD11.pdf) - "In C, annotations on one or a sequence of entire functions and type definitions (e.g., struct) are disciplined. Furthermore, annotations on one or a sequence of entire statements and annotations on elements inside type definitions are disciplined. All other annotations are undisciplined."
 - [Discipline Matters: Refactoring of Preprocessor Directives in the #ifdef Hell (ToSE 2017)](https://ieeexplore.ieee.org/abstract/document/7888579)
 
 ## C Source-to-Source
@@ -71,7 +73,7 @@
 - [Challenges and Opportunities in C/C++ Source-To-Source Compilation](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.2/OASIcs.PARMA-DITAM.2023.2.pdf) [(PARMA-DITAM 2023)](https://drops.dagstuhl.de/entities/volume/OASIcs-volume-107)
 - [A C Subset for Ergonomic Source-to-Source Analyses and Transformations](https://dl.acm.org/doi/10.1145/3642921.3642922) (RAPIDO 2024) - this is mostly focused in an analysis/optimization context, rather than refactoring for human consumption. Would be interesting to compare their subset to CIL's AST.
 - [A Correct Refactoring Operation to Rename Global Variables in C Programs](https://hal.science/hal-01248121/document)
-
+- [Un-preprocessing: Extended CPP that works with your tools](https://research-information.bris.ac.uk/ws/portalfiles/portal/142141947/a3_cheng.pdf) (Internetware 2017) - C preprocessor/macro refolding
 
 # Translation via LLM
 
