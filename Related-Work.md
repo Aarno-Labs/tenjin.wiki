@@ -120,6 +120,11 @@ Full list:
 - [RPG](https://wcventure.github.io/pdf/ICSE2024_RPG.pdf) - synthesizes fuzz targets for Rust libraries with support for generics, prioritizing unsafe code
 
 
+# Coverage Maximization
+
+- [CoverUp: Effective High Coverage Test Generation for Python](https://dl.acm.org/doi/10.1145/3729398)
+
+
 # Mitigating Unsafe Rust
 
 - [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks. Has a good overview of related work.
