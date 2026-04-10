@@ -80,6 +80,10 @@
 
 # Translation via LLM
 
+### 2026
+
+- {DepTran} [Dependency-Guided Repository-Level C-to-Rust Translation with Reinforcement Alignment](https://arxiv.org/pdf/2604.02852) - FSE 2026 ([repo](https://github.com/2726fj/C2RustRep)) - topological translation of slices, iterate with compiler feedback. Evaluates the impact of fine-tuning & RL for C2R translation. Evaluated on 15 of Huawei's industrial-scale projects, only 7 reached a buildable state.
+
 ### 2025
 
 Notable repo-level results:
