@@ -131,7 +131,7 @@ Full list:
 # Coverage Maximization
 
 - [CoverUp: Effective High Coverage Test Generation for Python](https://dl.acm.org/doi/10.1145/3729398)
-
+- {OGHARN} [No Harness, No Problem: Oracle-guided Harnessing for Auto-generating C API Fuzzing Harnesses](https://ieeexplore.ieee.org/document/11029825) - "we leverage information from API headers to mutationally stitch-together candidate harnesses; and evaluate their validity via a set of Correctness Oracles: compilation, execution, and changes in coverage".
 
 # Mitigating Unsafe Rust
 
