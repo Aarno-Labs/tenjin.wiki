@@ -155,3 +155,4 @@ Full list:
 ## C-to-Rust Translation Writeups
 
 - [tmux-rs](https://richardscollin.github.io/tmux-rs/) ([HN discussion](https://news.ycombinator.com/item?id=44455787))
+- [ladybird LibJS](https://ladybird.org/posts/adopting-rust/) ([HN discussion](https://news.ycombinator.com/item?id=47120899))
