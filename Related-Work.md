@@ -112,6 +112,7 @@ Full list:
 ### pre-2025
 
 - [Using GPT-4 to Assist in C to Rust Translation](https://www.galois.com/articles/using-gpt-4-to-assist-in-c-to-rust-translation) - uses LLMs to construct Rust macros to match C macro definitions. Can use compiler IR as ground truth of whether macro definitions are semantics preserving.
+- [RustRepoTrans: Repository-level Code Translation Benchmark Targeting Rust](https://arxiv.org/abs/2411.13990) - ([repo](https://github.com/SYSUSELab/RustRepoTrans/), [dataset](https://huggingface.co/datasets/SYSUSELab/RustRepoTrans/blob/main/README.md)) - a benchmark for translation from C, Java, and Python. Translation tasks are individual functions, not actual repositories. Did not evaluate frontier models as of 2025.
 
 
 # Fuzzing
