@@ -83,6 +83,7 @@
 ### 2026
 
 - {DepTran} [Dependency-Guided Repository-Level C-to-Rust Translation with Reinforcement Alignment](https://arxiv.org/pdf/2604.02852) - FSE 2026 ([repo](https://github.com/2726fj/C2RustRep)) - topological translation of slices, iterate with compiler feedback. Evaluates the impact of fine-tuning & RL for C2R translation. Evaluated on 15 of Huawei's industrial-scale projects, only 7 reached a buildable state.
+- [ReCodeAgent: A Multi-Agent Workflow for Language-agnostic Translation and Validation of Large-scale Repositories](https://arxiv.org/pdf/2604.07341) - uses four specialized agents: Analyzer drafts a high-level translation design and maps third-party library choices; Planning agent seeds a project skeleton and plan; Translator; and Validator, which executes tests (and may generate new ones). Evaluation with Claude 4.5 Sonnet; on the CRUST benchmark suite (avg LoC/project ~ 1k), achieves 89% compilation success and 88% test pass rate (0.89 * 0.88 = 78% overall) on a subset of those.
 
 ### 2025
 
