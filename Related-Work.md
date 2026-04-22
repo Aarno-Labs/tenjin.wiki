@@ -35,6 +35,7 @@
 - [Translating C to Safer Rust](https://hardekbc.github.io/files/oopsla21-extended.pdf) - (OOPSLA 2021) ([artifact](https://zenodo.org/records/5442253)) - enumerates causes of unsafety, uses `rustc` as an oracle when turning a subset of raw pointers into references
 - {Laertes} [Aliasing Limits on Translating C to Safe Rust](https://dl.acm.org/doi/pdf/10.1145/3586046) (OOPSLA 2023) ([artifact](https://zenodo.org/records/7714175)) - sections 7 & 8 discuss insertion of `.as_ptr()` casts to limit spread/impact of `unsafe`.
 - {CROWN} [Ownership guided C to Rust translation](https://mengwangoxf.github.io/Papers/CAV23.pdf) (CAV 2023) ([artifact](https://zenodo.org/records/7966511)) - novel pointer ownership analysis. Collects ownership constraints and solves via SMT. Henny pointed out that they claim Brotli has 537k LoC which is an order of magnitude too high.
+- [CRAM: C++ to Rust Assisted Migration](https://www.grammatech.com/publication/cram-c-to-rust-assisted-migration/) ([repo](https://gitlab.com/cpp-rust-assisted-migration/source/)) - semi-automated; assumes "well-designed" input C++; "solicit[s] assistance from the user in cases where the extraction of intent from the C++ code is ambiguous." Initial preparatory ("pre-migration") refactoring stage, followed by idiom mapping (e.g. loops over data containers).
 
 # C
 
