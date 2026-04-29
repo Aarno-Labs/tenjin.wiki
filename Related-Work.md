@@ -161,3 +161,4 @@ Full list:
 
 - [tmux-rs](https://richardscollin.github.io/tmux-rs/) ([HN discussion](https://news.ycombinator.com/item?id=44455787))
 - [ladybird LibJS](https://ladybird.org/posts/adopting-rust/) ([HN discussion](https://news.ycombinator.com/item?id=47120899))
+- [$174 for 28K Lines of Rust](https://dev.to/mariusmomeu/i-spent-174-transpiling-12-open-source-c-projects-28k-lines-to-rust-heres-what-happened-3g9i) - Opus 4.5. Generated unit tests and validated FFI equivalence. Funded by TRACTOR!
