@@ -163,3 +163,4 @@ Full list:
 - [tmux-rs](https://richardscollin.github.io/tmux-rs/) ([HN discussion](https://news.ycombinator.com/item?id=44455787))
 - [ladybird LibJS](https://ladybird.org/posts/adopting-rust/) ([HN discussion](https://news.ycombinator.com/item?id=47120899))
 - [$174 for 28K Lines of Rust](https://dev.to/mariusmomeu/i-spent-174-transpiling-12-open-source-c-projects-28k-lines-to-rust-heres-what-happened-3g9i) - Opus 4.5. Generated unit tests and validated FFI equivalence. Funded by TRACTOR!
+- [notes on experimental zig-to-rust effort on Bun](https://lobste.rs/s/otxkjw/bun_js_runtime_is_being_vibe_ported_from#c_xnhdrb) - "The docs/PORTING.md file I've linked to contains a set of ~300 rules for the port [...] Also, they're splitting the port into two phases: A -> crudely port each file in isolation, expect compilation to be broken; B -> wire everything up so it compiles." - [~pscanf](https://lobste.rs/~pscanf)
