@@ -137,6 +137,7 @@ Full list:
 
 - [CoverUp: Effective High Coverage Test Generation for Python](https://dl.acm.org/doi/10.1145/3729398)
 - {OGHARN} [No Harness, No Problem: Oracle-guided Harnessing for Auto-generating C API Fuzzing Harnesses](https://ieeexplore.ieee.org/document/11029825) - "we leverage information from API headers to mutationally stitch-together candidate harnesses; and evaluate their validity via a set of Correctness Oracles: compilation, execution, and changes in coverage".
+- [ConCovUp: Effective Agent-Based Test Driver Generation for Concurrency Testing](https://arxiv.org/pdf/2605.09573v1) - "a novel multi-agent framework that combines LLMs with program analysis. ConCovUp grounds test generation in static analysis to extract shared memory accesses and their calling contexts. To trigger hard-to-reach accesses, it introduces an LLM-driven backward tracing approach, leveraging the model’s semantic reasoning to deduce concrete inputs that satisfy complex path constraints, and iteratively refines the generated tests via dynamic execution feedback"
 
 # Mitigating Unsafe Rust
 
