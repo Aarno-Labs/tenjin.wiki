@@ -158,6 +158,7 @@ Full list:
 - [Type systems for safe strategic rewriting](https://era.ed.ac.uk/handle/1842/41900)
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
 - [​​A Pipeline Approach to Language Migrations](https://www.infoq.com/articles/pipeline-language-migrations/) - InfoQ article on large scale source to source translations. "Key Takeaway[ 3]: Migration pipelines can — and should — be tailored to the specific goals, needs, and preferences of the organization rather than following a one-size-fits-all process."
+- [An example of preparatory refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html) - Prior usage of the term "preparatory refactoring" for the same basic (but not C-to-Rust-translation-specific) purpose.
 
 ## C-to-Rust Translation Writeups
 
