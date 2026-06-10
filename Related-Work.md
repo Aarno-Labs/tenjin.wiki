@@ -169,4 +169,5 @@ Full list:
 - [grit](https://blog.gitbutler.com/true-grit) - 360k LoC port/rewrite to safe Rust, over "a few hours a day" x 2-3 weeks and at an estimated cost of ~$15k. Quotes/notes:
   - "What I didn't want was a pure port of C Git in Rust. In fact, the more I dug into this, I'm not even sure I should have replicated every decision that has ever been made in Git, but that's something we can work on now that the original goal is accomplished."
   - "There is essentially one module (date/time) that must talk to C via FFI glue, plus one TTY check. (Apparently, there's no pure-Rust equivalent for localtime_r / strftime / mktime honoring the TZ environment, so it seems that FFI for that is unavoidable.)"
+    - [tz-rs](https://github.com/x-hgg-x/tz-rs) addresses this, identifying the issue as implicit writes to TZ from the libc impls
   - API prices for Claude (Sonnet/Opus 4.6) were ~$1.5k/day initially.
