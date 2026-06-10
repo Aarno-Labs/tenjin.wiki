@@ -166,3 +166,7 @@ Full list:
 - [ladybird LibJS](https://ladybird.org/posts/adopting-rust/) ([HN discussion](https://news.ycombinator.com/item?id=47120899))
 - [$174 for 28K Lines of Rust](https://dev.to/mariusmomeu/i-spent-174-transpiling-12-open-source-c-projects-28k-lines-to-rust-heres-what-happened-3g9i) - Opus 4.5. Generated unit tests and validated FFI equivalence. Funded by TRACTOR!
 - [notes on experimental zig-to-rust effort on Bun](https://lobste.rs/s/otxkjw/bun_js_runtime_is_being_vibe_ported_from#c_xnhdrb) - "The docs/PORTING.md file I've linked to contains a set of ~300 rules for the port [...] Also, they're splitting the port into two phases: A -> crudely port each file in isolation, expect compilation to be broken; B -> wire everything up so it compiles." - [~pscanf](https://lobste.rs/~pscanf)
+- [grit](https://blog.gitbutler.com/true-grit) - 360k LoC port/rewrite to safe Rust, over "a few hours a day" x 2-3 weeks and at an estimated cost of ~$15k. Quotes/notes:
+  - "What I didn't want was a pure port of C Git in Rust. In fact, the more I dug into this, I'm not even sure I should have replicated every decision that has ever been made in Git, but that's something we can work on now that the original goal is accomplished."
+  - "There is essentially one module (date/time) that must talk to C via FFI glue, plus one TTY check. (Apparently, there's no pure-Rust equivalent for localtime_r / strftime / mktime honoring the TZ environment, so it seems that FFI for that is unavoidable.)"
+  - API prices for Claude (Sonnet/Opus 4.6) were ~$1.5k/day initially.
