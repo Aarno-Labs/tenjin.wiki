@@ -85,10 +85,11 @@
 
 ### 2026
 
-- {DepTran} [Dependency-Guided Repository-Level C-to-Rust Translation with Reinforcement Alignment](https://arxiv.org/pdf/2604.02852) - FSE 2026 ([repo](https://github.com/2726fj/C2RustRep)) - topological translation of slices, iterate with compiler feedback. Evaluates the impact of fine-tuning & RL for C2R translation. Evaluated on 15 of Huawei's industrial-scale projects, only 7 reached a buildable state.
+- {DepTrans} [Dependency-Guided Repository-Level C-to-Rust Translation with Reinforcement Alignment](https://arxiv.org/pdf/2604.02852) - FSE 2026 ([repo](https://github.com/2726fj/C2RustRep)) - topological translation of slices, iterate with compiler feedback. Evaluates the impact of fine-tuning & RL for C2R translation. Evaluated on 15 of Huawei's industrial-scale projects, only 7 reached a buildable state.
 - [ReCodeAgent: A Multi-Agent Workflow for Language-agnostic Translation and Validation of Large-scale Repositories](https://arxiv.org/pdf/2604.07341) - uses four specialized agents: Analyzer drafts a high-level translation design and maps third-party library choices; Planning agent seeds a project skeleton and plan; Translator; and Validator, which executes tests (and may generate new ones). Evaluation with Claude 4.5 Sonnet; on the CRUST benchmark suite (avg LoC/project ~ 1k), achieves 89% compilation success and 88% test pass rate (0.89 * 0.88 = 78% overall) on a subset of those.
 - {Oxidation} [An Empirical Study of C to Rust Translation using Local Large-Language Models](https://pure.royalholloway.ac.uk/ws/portalfiles/portal/71513373/llm4code26.pdf) - LLM4Code 2026 ([artifact](https://doi.org/10.5281/zenodo.18341645)) - explores techniques for boosting performance of small models, especially working around context size limits. Adds annotations to source code (e.g. CFG, aliasing results), topo sorts dep graphs. Generates Rust from summaries of original code. Uses a REPL to incrementally validate new translated snippets. Things that help small models can degrade bigger/thinking models!
 - [LLM4C2Rust](https://arxiv.org/pdf/2604.15485)
+- [ORBIT: Guided Agentic Orchestration for Autonomous C-to-Rust Transpilation](https://arxiv.org/abs/2604.12048) - " ORBIT constructs a dependency-aware translation graph, generates Rust interfaces, maps C functions to Rust counterparts, and coordinates multiple specialized agents. "
 
 ### 2025
 
@@ -137,7 +138,6 @@ Full list:
 
 - [CoverUp: Effective High Coverage Test Generation for Python](https://dl.acm.org/doi/10.1145/3729398)
 - {OGHARN} [No Harness, No Problem: Oracle-guided Harnessing for Auto-generating C API Fuzzing Harnesses](https://ieeexplore.ieee.org/document/11029825) - "we leverage information from API headers to mutationally stitch-together candidate harnesses; and evaluate their validity via a set of Correctness Oracles: compilation, execution, and changes in coverage".
-- [ConCovUp: Effective Agent-Based Test Driver Generation for Concurrency Testing](https://arxiv.org/pdf/2605.09573v1) - "a novel multi-agent framework that combines LLMs with program analysis. ConCovUp grounds test generation in static analysis to extract shared memory accesses and their calling contexts. To trigger hard-to-reach accesses, it introduces an LLM-driven backward tracing approach, leveraging the model’s semantic reasoning to deduce concrete inputs that satisfy complex path constraints, and iteratively refines the generated tests via dynamic execution feedback"
 
 # Mitigating Unsafe Rust
 
@@ -158,16 +158,9 @@ Full list:
 - [Type systems for safe strategic rewriting](https://era.ed.ac.uk/handle/1842/41900)
 - [Towards Verified Code Reasoning by LLMs](https://arxiv.org/pdf/2509.26546) - extracts claims from LLM reasoning trace, represents them in Datalog, checks whether the claims imply the verification condition that the agent is evaluating.
 - [​​A Pipeline Approach to Language Migrations](https://www.infoq.com/articles/pipeline-language-migrations/) - InfoQ article on large scale source to source translations. "Key Takeaway[ 3]: Migration pipelines can — and should — be tailored to the specific goals, needs, and preferences of the organization rather than following a one-size-fits-all process."
-- [An example of preparatory refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html) - Prior usage of the term "preparatory refactoring" for the same basic (but not C-to-Rust-translation-specific) purpose.
 
 ## C-to-Rust Translation Writeups
 
 - [tmux-rs](https://richardscollin.github.io/tmux-rs/) ([HN discussion](https://news.ycombinator.com/item?id=44455787))
 - [ladybird LibJS](https://ladybird.org/posts/adopting-rust/) ([HN discussion](https://news.ycombinator.com/item?id=47120899))
 - [$174 for 28K Lines of Rust](https://dev.to/mariusmomeu/i-spent-174-transpiling-12-open-source-c-projects-28k-lines-to-rust-heres-what-happened-3g9i) - Opus 4.5. Generated unit tests and validated FFI equivalence. Funded by TRACTOR!
-- [notes on experimental zig-to-rust effort on Bun](https://lobste.rs/s/otxkjw/bun_js_runtime_is_being_vibe_ported_from#c_xnhdrb) - "The docs/PORTING.md file I've linked to contains a set of ~300 rules for the port [...] Also, they're splitting the port into two phases: A -> crudely port each file in isolation, expect compilation to be broken; B -> wire everything up so it compiles." - [~pscanf](https://lobste.rs/~pscanf)
-- [grit](https://blog.gitbutler.com/true-grit) - 360k LoC port/rewrite to safe Rust, over "a few hours a day" x 2-3 weeks and at an estimated cost of ~$15k. Quotes/notes:
-  - "What I didn't want was a pure port of C Git in Rust. In fact, the more I dug into this, I'm not even sure I should have replicated every decision that has ever been made in Git, but that's something we can work on now that the original goal is accomplished."
-  - "There is essentially one module (date/time) that must talk to C via FFI glue, plus one TTY check. (Apparently, there's no pure-Rust equivalent for localtime_r / strftime / mktime honoring the TZ environment, so it seems that FFI for that is unavoidable.)"
-    - [tz-rs](https://github.com/x-hgg-x/tz-rs) addresses this, identifying the issue as implicit writes to TZ from the libc impls
-  - API prices for Claude (Sonnet/Opus 4.6) were ~$1.5k/day initially.
