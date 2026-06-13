@@ -91,6 +91,7 @@
 - [LLM4C2Rust](https://arxiv.org/pdf/2604.15485)
 - [ORBIT: Guided Agentic Orchestration for Autonomous C-to-Rust Transpilation](https://arxiv.org/abs/2604.12048) - " ORBIT constructs a dependency-aware translation graph, generates Rust interfaces, maps C functions to Rust counterparts, and coordinates multiple specialized agents. "
 - [Validated Code Translation for Projects with External Libraries](https://arxiv.org/pdf/2602.18534) - "Our approach combines (i) a retrieval mechanism that maps Go library APIs to Rust APIs, and (ii) a cross-language validation pipeline that establishes language interoperability in the presence of opaque library types by synthesising adapters exclusively from public library APIs, prior to validating I/O equivalence."
+- [ENCRUST: Encapsulated Substitution and Agentic Refinement on a Live Scaffold for Safe C-to-Rust Translation](https://arxiv.org/pdf/2604.04527) - per-function phase 1 with ABI wrappers, whole-program phase 2 with a custom agent scaffold. For their coreutils benchmark only 314 out of 1210 functions are exercised by their test suite. Translates mutable global variables to `OnceLock<T>`, `Atomic_T_`, or `OnceLock<Mutex<T>>`. "Encrust is the only system achieving both unsafe-construct reduction and 100% test correctness across the full Coreutils benchmark." "Encrust reduces unsafe lines of code by 37.8% over the C2Rust baseline". Used GPT-4o (which was obsolete by August 7, 2025).
 
 ### 2025
 
