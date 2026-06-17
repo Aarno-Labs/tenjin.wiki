@@ -174,3 +174,4 @@ Full list:
   - "There is essentially one module (date/time) that must talk to C via FFI glue, plus one TTY check. (Apparently, there's no pure-Rust equivalent for localtime_r / strftime / mktime honoring the TZ environment, so it seems that FFI for that is unavoidable.)"
     - [tz-rs](https://github.com/x-hgg-x/tz-rs) addresses this, identifying the issue as implicit writes to TZ from the libc impls
   - API prices for Claude (Sonnet/Opus 4.6) were ~$1.5k/day initially.
+- [WOFF2 (C++) to Rust](https://www.youtube.com/watch?v=kcMAiTg5j1w) - literal/mechanical translation was 12 days @ 600 LoC/day, then 8 days of refactoring. Video published in 2022, so no LLM assistance. Manual translation introduced 20 bugs (!), include 2 BorrowMutError and one indexing panic.
