@@ -30,7 +30,7 @@
 - [From C 2 Rust: Evaluating the Feasibility of Translating C to a Memory-Safe Programming Language at Ericsson](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9202181&fileOId=9202187) (MS thesis 2025) [replication on zenodo](https://zenodo.org/records/15754034)
 - [Translating C To Rust: Lessons from a User Study](https://www.ndss-symposium.org/wp-content/uploads/2025-1407-paper.pdf) (NDSS 2025) - (1) human rewrites aren't 100% behavior preserving; (2) it's relatively rare in idiomatic translation to have directly matching functions; (3) desired level of functional equivalence is a *policy* decision
 - [Scylla: Translating an Applicative Subset of C to Safe Rust](https://dl.acm.org/doi/pdf/10.1145/3798229) (OOPSLA 2026) ([repo](https://github.com/AeneasVerif/scylla)) - contributes a novel static analysis based on “split trees”, mutable borrow analysis, and ownership-aware pointer type compilation strategy. May require small C-side refactorings (§4.2), such as moving variable declarations closer to use sites. HACL* output was 14k LoC; compression in bzip2 was 3k LoC; EverParse's generated CBOR-DET parser was 4.7k LoC. It needed annotations to reconstruct tagged unions as Rust ADTs, and some default initializations for variables.
-
+- [A Pointer-Ownership Model for C Inspired by Rust](https://dl.acm.org/doi/pdf/10.1145/3814943.3816182) **TODO**
 
 ## pre-2025
 
@@ -141,6 +141,7 @@ Full list:
 - [CoverUp: Effective High Coverage Test Generation for Python](https://dl.acm.org/doi/10.1145/3729398)
 - {OGHARN} [No Harness, No Problem: Oracle-guided Harnessing for Auto-generating C API Fuzzing Harnesses](https://ieeexplore.ieee.org/document/11029825) - "we leverage information from API headers to mutationally stitch-together candidate harnesses; and evaluate their validity via a set of Correctness Oracles: compilation, execution, and changes in coverage".
 - [ConCovUp: Effective Agent-Based Test Driver Generation for Concurrency Testing](https://arxiv.org/pdf/2605.09573v1) - "a novel multi-agent framework that combines LLMs with program analysis. ConCovUp grounds test generation in static analysis to extract shared memory accesses and their calling contexts. To trigger hard-to-reach accesses, it introduces an LLM-driven backward tracing approach, leveraging the model’s semantic reasoning to deduce concrete inputs that satisfy complex path constraints, and iteratively refines the generated tests via dynamic execution feedback"
+- [BOSQTGEN: Breaking the Sound Barrier in Test Generation](https://arxiv.org/pdf/2510.19777) **TODO**
 
 # Mitigating Unsafe Rust
 
