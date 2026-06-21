@@ -31,6 +31,16 @@
 - [Translating C To Rust: Lessons from a User Study](https://www.ndss-symposium.org/wp-content/uploads/2025-1407-paper.pdf) (NDSS 2025) - (1) human rewrites aren't 100% behavior preserving; (2) it's relatively rare in idiomatic translation to have directly matching functions; (3) desired level of functional equivalence is a *policy* decision
 - [Scylla: Translating an Applicative Subset of C to Safe Rust](https://dl.acm.org/doi/pdf/10.1145/3798229) (OOPSLA 2026) ([repo](https://github.com/AeneasVerif/scylla)) - contributes a novel static analysis based on “split trees”, mutable borrow analysis, and ownership-aware pointer type compilation strategy. May require small C-side refactorings (§4.2), such as moving variable declarations closer to use sites. HACL* output was 14k LoC; compression in bzip2 was 3k LoC; EverParse's generated CBOR-DET parser was 4.7k LoC. It needed annotations to reconstruct tagged unions as Rust ADTs, and some default initializations for variables.
 - [A Pointer-Ownership Model for C Inspired by Rust](https://dl.acm.org/doi/pdf/10.1145/3814943.3816182) **TODO**
+- [Finding a Crab in the C: Assured Translation via Comparative Symbolic Execution](https://arxiv.org/pdf/2605.12731) - "we have developed cozy, a comparative binary
+analysis tool that simultaneously analyzes a binary compiled from
+“unsafe” source code and a binary compiled from a translation
+of the source code to a memory safe language. cozy walks
+the developer through differences in the behavior of the two
+binaries, presenting each difference and asking the user to assess
+whether the difference is intentional (good) or erroneous. Outside
+of the flagged differences, the binaries are formally verified
+to be equivalent. Consequently, the review process guarantees
+equivalence modulo changes approved by the developer"
 
 ## pre-2025
 
@@ -92,6 +102,7 @@
 - [ORBIT: Guided Agentic Orchestration for Autonomous C-to-Rust Transpilation](https://arxiv.org/abs/2604.12048) - " ORBIT constructs a dependency-aware translation graph, generates Rust interfaces, maps C functions to Rust counterparts, and coordinates multiple specialized agents. "
 - [Validated Code Translation for Projects with External Libraries](https://arxiv.org/pdf/2602.18534) - "Our approach combines (i) a retrieval mechanism that maps Go library APIs to Rust APIs, and (ii) a cross-language validation pipeline that establishes language interoperability in the presence of opaque library types by synthesising adapters exclusively from public library APIs, prior to validating I/O equivalence."
 - [ENCRUST: Encapsulated Substitution and Agentic Refinement on a Live Scaffold for Safe C-to-Rust Translation](https://arxiv.org/pdf/2604.04527) - per-function phase 1 with ABI wrappers, whole-program phase 2 with a custom agent scaffold. For their coreutils benchmark only 314 out of 1210 functions are exercised by their test suite. Translates mutable global variables to `OnceLock<T>`, `Atomic_T_`, or `OnceLock<Mutex<T>>`. "Encrust is the only system achieving both unsafe-construct reduction and 100% test correctness across the full Coreutils benchmark." "Encrust reduces unsafe lines of code by 37.8% over the C2Rust baseline". Used GPT-4o (which was obsolete by August 7, 2025).
+- {C2RustXW} [C2RustXW: Program-Structure-Aware C-to-Rust Translation via Program Analysis and LLM](https://arxiv.org/pdf/2603.28686) - "average semantic correctness of 78.87%"
 
 ### 2025
 
@@ -126,10 +137,16 @@ Full list:
 
 # Fuzzing
 
-### 2025
+### 2025-2026
 
 - [deepSURF](https://arxiv.org/pdf/2506.15648) - targets unsafe Rust code to find memory safety vulnerabilities. Combines static analysis with LLM augmentation (generation & modification) of fuzzing harnesses.
 - [Agentic Concolic Execution](https://abhikrc.com/pdf/SP26.pdf) (SP 2026) - achieves ~2-3x higher coverage than KLEE using a suite of LLM tools, backed by runtime instrumentation and an SMT solver, running in a concolic executor.
+- [It’s Not You, It’s Me: Reevaluating the Relationship between Concolic Execution and Fuzzing](https://nebelwelt.net/files/26EuroSP.pdf) - "SYMCTS introduces a novel coverage metric, edgedependence coverage, and scheduling algorithm that prioritizes under-explored regions of code. These design choices
+enable SYMCTS to efficiently explore complex program behaviors independently without relying on an accompanying
+fuzzer."
+- [FrameShift: Resizing Fuzzer Inputs Without Breaking Them](https://squareslab.github.io/materials/green2026frameshift.pdf) - "FrameShift improves the performance of the fuzzer in
+each configuration, sometimes increasing coverage by more than
+50%."
 
 ### pre-2025
 
