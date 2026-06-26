@@ -193,3 +193,7 @@ each configuration, sometimes increasing coverage by more than
     - [tz-rs](https://github.com/x-hgg-x/tz-rs) addresses this, identifying the issue as implicit writes to TZ from the libc impls
   - API prices for Claude (Sonnet/Opus 4.6) were ~$1.5k/day initially.
 - [WOFF2 (C++) to Rust](https://www.youtube.com/watch?v=kcMAiTg5j1w) - literal/mechanical translation was 12 days @ 600 LoC/day, then 8 days of refactoring. Video published in 2022, so no LLM assistance. Manual translation introduced 20 bugs (!), include 2 BorrowMutError and one indexing panic.
+- [Flow’s OCaml to Rust Port](https://medium.com/flow-type/flows-ocaml-to-rust-port-78b95bcf49e9)
+  - favored behavioral preservation over idiomatic Rust in all but one subsystem.
+  - "The approach we took [...] sometimes results in just writing OCaml in Rust syntax with `Rc` and `RefCell` everywhere."
+  - "We decided to defer all such potential [idiomaticity] improvements after the completion of Rust port: it’s always easier to do one thing at a time."
