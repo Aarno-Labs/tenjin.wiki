@@ -160,6 +160,10 @@ each configuration, sometimes increasing coverage by more than
 - [ConCovUp: Effective Agent-Based Test Driver Generation for Concurrency Testing](https://arxiv.org/pdf/2605.09573v1) - "a novel multi-agent framework that combines LLMs with program analysis. ConCovUp grounds test generation in static analysis to extract shared memory accesses and their calling contexts. To trigger hard-to-reach accesses, it introduces an LLM-driven backward tracing approach, leveraging the model’s semantic reasoning to deduce concrete inputs that satisfy complex path constraints, and iteratively refines the generated tests via dynamic execution feedback"
 - [BOSQTGEN: Breaking the Sound Barrier in Test Generation](https://arxiv.org/pdf/2510.19777) **TODO**
 
+# LLMs for Test Generation
+
+- [Effective LLM-Driven Code Generation with PYTHONESS](https://arxiv.org/pdf/2501.02138) - TODO - [[repo]](https://github.com/plasma-umass/pythoness)
+
 # Mitigating Unsafe Rust
 
 - [SBD](https://www.sciencedirect.com/science/article/pii/S0167642325000206) - modifies Rust compiler/runtime to use two-heap mimalloc with HW-enforced lightweight page protection, to revoke write access to the safe heap while executing unsafe blocks. Has a good overview of related work.
