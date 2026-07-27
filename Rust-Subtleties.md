@@ -1,0 +1,3 @@
+- https://haibane-tenshi.github.io/rust-reborrowing/
+- https://rustc-dev-guide.rust-lang.org/borrow-check/two-phase-borrows.html
+- https://www.scattered-thoughts.net/writing/borrow-checking-surprises/
