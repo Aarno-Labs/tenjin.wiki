@@ -201,3 +201,8 @@ each configuration, sometimes increasing coverage by more than
   - favored behavioral preservation over idiomatic Rust in all but one subsystem.
   - "The approach we took [...] sometimes results in just writing OCaml in Rust syntax with `Rc` and `RefCell` everywhere."
   - "We decided to defer all such potential [idiomaticity] improvements after the completion of Rust port: it’s always easier to do one thing at a time."
+- [pgrust](https://malisper.me/postgres-in-rust-regression-suite/)
+  1.  Porting feature-by-feature instead of file-by-file scuttled the first attempted port.
+  2.  Trying to make c2rust output (5.3 M lines!) incrementally more idiomatic proved too slow/expensive to be feasible.
+  3.  Claude's dynamic workflows allowed Opus to mostly port crate-at-a-time, but inconsistent translation of types scuttled integration.
+  4.  Finally, redoing the crate-by-crate approach with instructions to eagerly detect cross-crate inconsistencies produced a working version (but one that's 8x slower than the C codebase).
