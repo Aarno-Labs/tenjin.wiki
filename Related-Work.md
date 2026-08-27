@@ -214,3 +214,4 @@ each configuration, sometimes increasing coverage by more than
   2.  Trying to make c2rust output (5.3 M lines!) incrementally more idiomatic proved too slow/expensive to be feasible.
   3.  Claude's dynamic workflows allowed Opus to mostly port crate-at-a-time, but inconsistent translation of types scuttled integration.
   4.  Finally, redoing the crate-by-crate approach with instructions to eagerly detect cross-crate inconsistencies produced a working version (but one that's 8x slower than the C codebase).
+- [Craft](https://www.incredibuild.com/blog/the-fun-part-was-free-proving-it-worked-cost-1-96) - no artifact provided, just a claim of 5.3 KLoC ported for 0.49 B tokens.
