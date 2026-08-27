@@ -169,6 +169,7 @@ each configuration, sometimes increasing coverage by more than
 # LLMs for Test Generation
 
 - [Effective LLM-Driven Code Generation with PYTHONESS](https://arxiv.org/pdf/2501.02138) - TODO - [[repo]](https://github.com/plasma-umass/pythoness)
+- [Do LLMs Generate Useful Test Oracles? An Empirical Study with an Unbiased Dataset](https://www.lucadigrazia.com/papers/ase2025.pdf) (ASE 2025) - "In our experiments, LLMs generated oracles with average mutation score of 43% — similar to the 45% score of human designed test oracles."
 
 # Mitigating Unsafe Rust
 
