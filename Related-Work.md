@@ -111,6 +111,10 @@ equivalence modulo changes approved by the developer"
 - {C2RustXW} [C2RustXW: Program-Structure-Aware C-to-Rust Translation via Program Analysis and LLM](https://arxiv.org/pdf/2603.28686) - "average semantic correctness of 78.87%"
 - {REBOOT} [Mostly Automatic Translation of Language Interpreters from C to Safe Rust](https://arxiv.org/pdf/2606.27122) - The core idea: "*feature reduction* decomposes the translation by program features, creating a sequence of milestones where each is a complete, testable program; the translation starts from the simplest version and incrementally restores features, with each milestone validated before proceeding." Needs a test suite as input.
   - "our translations achieve 62%–92% pass rates on these unseen tests. Each translation takes 28 to 90 hours of wall-clock time, costs $460 to $1,780,  and requires only 1 to 11 user interventions, each taking roughly 5 minutes."
+  - "Prior work typically decomposes by syntactic units such as functions; however, interpreter
+features like exception handling or closures are cross-cutting—they span multiple functions and
+files across the codebase, which motivates decomposing by features instead."
+  - ablation shows *feature reduction* boosts pass rates by 6-20% on unseen tests
 
 ### 2025
 
