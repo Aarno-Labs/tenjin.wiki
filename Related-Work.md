@@ -115,6 +115,14 @@ equivalence modulo changes approved by the developer"
 features like exception handling or closures are cross-cutting—they span multiple functions and
 files across the codebase, which motivates decomposing by features instead."
   - ablation shows *feature reduction* boosts pass rates by 6-20% on unseen tests
+- {RustPrint} [Documentation-Guided Agentic Codebase Migration from C to Rust](https://arxiv.org/pdf/2605.14634)
+  - "RustPrint first converts the source repository into architecture-aware documentation and treats it as a migration blueprint
+capturing module structure, data flow, APIs, and design rationale. Coding agents
+then use this blueprint to plan crates, implement modules, check compilability,
+reduce unsafe code, and iteratively refine the translated repository."
+  - Evaluated codebases were almost all 10k - 20k LoC.
+  - With GPT-5.4, test pass rates varied from 93% to 100%, with average safety rates of 98.5%.
+  - Total costs per project were roughly $200 for GPT-5.4 at API pricing (Kimi K2 was 10-20x cheaper but test pass rates suffered).
 
 ### 2025
 
